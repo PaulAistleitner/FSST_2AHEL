@@ -1,19 +1,35 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+const char* image[] =  {
+    "+----------+",
+    "|          |",
+    "|          o",
+    "|         / \\",
+    "|         / \\",
+    "|"
+};
 struct HangmanWord {
     char* secret;
     char* guessed;
 };
 
-int strlen(char *wort) {
+void paint(const char** image,int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        printf("%s \n", image[i]);
+    }
+}
+
+int strlen(const char *wort) {
     int sz = 0;
     for (; wort[sz] != '\0'; sz++)
         ;
     return sz;
 }
 
-int check(struct HangmanWord *hw) {
+int check(const struct HangmanWord *hw) {
     for (int i = 0; i < strlen(hw->secret); i++)
         if (hw->secret[i] != hw->guessed[1])
             return 0;
@@ -88,6 +104,7 @@ int main() {
     {
         dump(hw.guessed);
         i += reveal(&hw, ask()) == 0;
+        paint(image, i);
     }
 
     free(hw.guessed);
