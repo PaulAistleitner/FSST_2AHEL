@@ -1,52 +1,55 @@
 #include <stdio.h>
 struct Contact
 {
-    char* firstname[80];
-    char* lastname[80];
-    char* email[80];
+    char* firstname;
+    char* lastname;
+    char* email;
 };
 
 int menu(){
     int x;
     printf("Was wollen Sie heute tun? \n");
-    printf("[1]Kontakt anlegen | [2]Kontakt bearbeiten | [3]Kontakt suchen | [4]Kontakte auflisten");
+    printf("[1]Kontakt anlegen | [2]Kontakt bearbeiten | [3]Kontakt suchen | [4]Kontakte auflisten\n");
     scanf("%d", &x);
     if (x >= 1 && x <= 4)
         return x;
     else{
-        printf("Ungültige Eingabe");
+        printf("Ungültige Eingabe\n");
         return -1;
     }
 }
 
-void create(struct Contact){
-    printf("[Vorname]");
-    scanf("%s")
-    printf("[Nachname]");
-    printf("[email-Adresse]");
+void create(struct Contact* C){
+    printf("[Vorname\n]");
+    scanf("%s", &C->firstname);
+    printf("[Nachname\n]");
+    scanf("%s", &C->lastname);
+    printf("[email-Adresse\n]");
+    scanf("%s", &C->email);
 }
 
-modify(){}
+// modify(){}
 
-search(){}
+// search(){}
 
-list(){}
+// list(){}
 
 int main()
 {
-    struct Contact Contact;
-
+    struct Contact C[80];
+    int index = 0;
     int option = menu();
-    if (option == 1)
-        create(Contact);
-    else if (option == 2)
-        modify();
-    else if(option == 3)
-        search();
-    else if (option == 4)
-        list();
-    else 
-        menu();
-
-
+    if (option == 1){
+        create(&C[index]);
+        index++;
+    }
+    // else if (option == 2)
+    //     modify();
+    // else if(option == 3)
+    //     search();
+    // else if (option == 4)
+    //     list();
+    // else 
+    //     menu();
+    printf("%s", C[index-1].firstname);
 }
