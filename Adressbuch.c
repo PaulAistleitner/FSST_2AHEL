@@ -11,9 +11,9 @@ struct Contact
 int menu(){
     int x;
     printf("Was wollen Sie heute tun? \n");
-    printf("[1]Kontakt anlegen | [2]Kontakt bearbeiten | [3]Kontakt suchen | [4]Kontakte auflisten\n");
+    printf("[1]Kontakt anlegen | [2]Kontakt bearbeiten | [3]Kontakt suchen | [4]Kontakte auflisten | [5]Beenden\n");
     scanf("%d", &x);
-    if (x >= 1 && x <= 4)
+    if (x >= 1 && x <= 5)
         return x;
     else{
         printf("Ungültige Eingabe\n");
@@ -55,6 +55,7 @@ int main()
 {
     struct Contact C[80];
     int index = 0;
+    // TODO do while
     int option = menu();
     if (option == 1){
         create(&C[index]);
