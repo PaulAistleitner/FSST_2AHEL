@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 struct Contact
 {
     char* firstname;
@@ -20,17 +22,32 @@ int menu(){
 }
 
 void create(struct Contact* C){
+    C->firstname = malloc(80);
+    C->lastname = malloc(80);
+    C->email = malloc(80);
     printf("[Vorname\n]");
-    scanf("%s", &C->firstname);
+    scanf("%s", C->firstname);
     printf("[Nachname\n]");
-    scanf("%s", &C->lastname);
+    scanf("%s", C->lastname);
     printf("[email-Adresse\n]");
-    scanf("%s", &C->email);
+    scanf("%s", C->email);
 }
 
 // modify(){}
 
-// search(){}
+void search(struct Contact* C){
+    char email[20];
+    printf("Email: \n");
+    scanf("%s", &email);
+    for (int i = 0; i < 80; i++)
+        if (strcmp(email, C[i].email)){
+            int index = i;
+        printf("%s , %s , %s",C[index].firstname, C[index].lastname, C[index].email);
+        }
+    else
+        printf("Nicht Gefunden");
+
+}
 
 // list(){}
 
@@ -45,11 +62,15 @@ int main()
     }
     // else if (option == 2)
     //     modify();
-    // else if(option == 3)
-    //     search();
+    else if(option == 3)
+        search(C);
     // else if (option == 4)
     //     list();
     // else 
     //     menu();
     printf("%s", C[index-1].firstname);
+
+    free(C->firstname);
+    free(C->lastname);
+    free(C->email);
 }
