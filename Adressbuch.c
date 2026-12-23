@@ -35,18 +35,16 @@ void create(struct Contact* C){
 
 // modify(){}
 
-int search(struct Contact* C){
+int search(struct Contact* C, int index){
     char email[20];
     printf("Email: \n");
     scanf("%s", &email);
-    for (int i = 0; i < 80; i++){
+    for (int i = 0; i < index; i++){
         if (strcmp(email, C[i].email) == 0){
             int index = i;
             printf("Contact:\n%s , %s , %s\n",C[index].firstname, C[index].lastname, C[index].email);
             return 0;
         }
-        else
-            printf("Test");         // Bug Abbruch bei nicht existenter Mail-Adresse
     }
         
     printf("Nicht Gefunden");
@@ -72,11 +70,11 @@ int main()
         // else if (option == 2)
         //     modify();
         else if(option == 3)
-            search(C);
+            search(C, index);
         // else if (option == 4)
         //     list();
-        // else 
-        //     menu();
+        else 
+            continue;
     } while (option != 5);
 
 
