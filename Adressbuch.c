@@ -10,7 +10,7 @@ struct Contact
 
 int menu(){
     int x;
-    printf("Was wollen Sie heute tun? \n");
+    printf("\n\nWas wollen Sie heute tun? \n");
     printf("[1]Kontakt anlegen | [2]Kontakt bearbeiten | [3]Kontakt suchen | [4]Kontakte auflisten | [5]Beenden\n");
     scanf("%d", &x);
     if (x >= 1 && x <= 5)
@@ -25,27 +25,32 @@ void create(struct Contact* C){
     C->firstname = malloc(80);
     C->lastname = malloc(80);
     C->email = malloc(80);
-    printf("[Vorname\n]");
+    printf("[Vorname]\n");
     scanf("%s", C->firstname);
-    printf("[Nachname\n]");
+    printf("[Nachname]\n");
     scanf("%s", C->lastname);
-    printf("[email-Adresse\n]");
+    printf("[email-Adresse]\n");
     scanf("%s", C->email);
 }
 
 // modify(){}
 
-void search(struct Contact* C){
+int search(struct Contact* C){
     char email[20];
     printf("Email: \n");
     scanf("%s", &email);
-    for (int i = 0; i < 80; i++)
-        if (strcmp(email, C[i].email)){
+    for (int i = 0; i < 80; i++){
+        if (strcmp(email, C[i].email) == 0){
             int index = i;
-        printf("%s , %s , %s",C[index].firstname, C[index].lastname, C[index].email);
+            printf("Contact:\n%s , %s , %s\n",C[index].firstname, C[index].lastname, C[index].email);
+            return 0;
         }
-    else
-        printf("Nicht Gefunden");
+        else
+            printf("Test");         // Bug Abbruch bei nicht existenter Mail-Adresse
+    }
+        
+    printf("Nicht Gefunden");
+    return 0;
 
 }
 
@@ -55,21 +60,25 @@ int main()
 {
     struct Contact C[80];
     int index = 0;
+
     // TODO do while
-    int option = menu();
-    if (option == 1){
-        create(&C[index]);
-        index++;
-    }
-    // else if (option == 2)
-    //     modify();
-    else if(option == 3)
-        search(C);
-    // else if (option == 4)
-    //     list();
-    // else 
-    //     menu();
-    printf("%s", C[index-1].firstname);
+    int option;
+    do{
+        option = menu();
+        if (option == 1){
+            create(&C[index]);
+            index++;
+        }
+        // else if (option == 2)
+        //     modify();
+        else if(option == 3)
+            search(C);
+        // else if (option == 4)
+        //     list();
+        // else 
+        //     menu();
+    } while (option != 5);
+
 
     free(C->firstname);
     free(C->lastname);
