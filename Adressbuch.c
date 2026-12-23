@@ -52,7 +52,11 @@ int search(struct Contact* C, int index){
 
 }
 
-// list(){}
+void list(struct Contact* C, int index){
+    for (int i = 0; i < index; i++){
+        printf("Contact:\n%s , %s , %s\n",C[i].firstname, C[i].lastname, C[i].email);
+    }
+}
 
 int main()
 {
@@ -71,8 +75,8 @@ int main()
         //     modify();
         else if(option == 3)
             search(C, index);
-        // else if (option == 4)
-        //     list();
+        else if (option == 4)
+            list(C, index);
         else 
             continue;
     } while (option != 5);
