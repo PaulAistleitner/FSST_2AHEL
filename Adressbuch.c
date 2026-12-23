@@ -71,13 +71,13 @@ int main()
             create(&C[index]);
             index++;
         }
-        // else if (option == 2)
+        // else if (option == 2) // TODO modify Funktion
         //     modify();
         else if(option == 3)
             search(C, index);
         else if (option == 4)
             list(C, index);
-        else 
+        else        // TODO Bugfix
             continue;
     } while (option != 5);
 
