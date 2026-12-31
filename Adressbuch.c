@@ -33,8 +33,6 @@ void create(struct Contact* C){
     scanf("%s", C->email);
 }
 
-// modify(){}
-
 int search(struct Contact* C, int index){
     char email[20];
     printf("Email: \n");
@@ -43,12 +41,18 @@ int search(struct Contact* C, int index){
         if (strcmp(email, C[i].email) == 0){
             int index = i;
             printf("Contact:\n%s , %s , %s\n",C[index].firstname, C[index].lastname, C[index].email);
-            return 0;
+            return index;
         }
     }
         
     printf("Nicht Gefunden");
     return 0;
+
+}
+
+void modify(struct Contact* C, int index){
+    int i = search(C, index);
+    
 
 }
 
@@ -63,7 +67,6 @@ int main()
     struct Contact C[80];
     int index = 0;
 
-    // TODO do while
     int option;
     do{
         option = menu();
@@ -71,8 +74,8 @@ int main()
             create(&C[index]);
             index++;
         }
-        // else if (option == 2) // TODO modify Funktion
-        //     modify();
+        else if (option == 2) // TODO modify Funktion
+            modify(C, index);
         else if(option == 3)
             search(C, index);
         else if (option == 4)
