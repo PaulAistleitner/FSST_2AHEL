@@ -52,8 +52,7 @@ int search(struct Contact* C, int index){
 
 void modify(struct Contact* C, int index){
     int i = search(C, index);
-    
-
+    create(&C[i]);
 }
 
 void list(struct Contact* C, int index){
